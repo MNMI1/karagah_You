@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دفتر پرونده‌های نیمه‌شب</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0d1420;
+    --bg-2:#121b2b;
+    --panel:#182335;
+    --panel-2:#1f2c42;
+    --paper:#ece3cd;
+    --paper-2:#e2d6b8;
+    --ink:#241d13;
+    --ink-soft:#4a4030;
+    --amber:#d9a441;
+    --amber-bright:#f0c26b;
+    --teal:#3f8f86;
+    --teal-bright:#57b3a8;
+    --maroon:#9a4646;
+    --maroon-bright:#c15c5c;
+    --text:#e9e2d0;
+    --text-dim:#a9a08c;
+    --gold-glow: rgba(217,164,65,.35);
+    --shadow: 0 10px 30px rgba(0,0,0,.45);
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    margin:0;
+    font-family:'Vazirmatn',sans-serif;
+    background:
+      radial-gradient(ellipse at 50% -10%, #1a2740 0%, transparent 55%),
+      radial-gradient(ellipse at 90% 100%, #14202f 0%, transparent 50%),
+      var(--bg);
+    color:var(--text);
+    min-height:100vh;
+    overflow-x:hidden;
+    position:relative;
+  }
+  body::before{
+    content:"";
+    position:fixed;inset:0;
+    pointer-events:none;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(255,255,255,.012) 0px, rgba(255,255,255,.012) 1px, transparent 1px, transparent 3px);
+    opacity:.5;
+    z-index:1;
+  }
+  .screen{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:32px 16px;
+    z-index:2;
+  }
+  .hidden{display:none !important;}
+
+  /* ---------- START SCREEN ---------- */
+  .lamp-glow{
+    position:absolute;
+    top:-120px;left:50%;
+    transform:translateX(-50%);
+    width:640px;height:640px;
+    background:radial-gradient(circle, var(--gold-glow) 0%, transparent 65%);
+    filter:blur(10px);
+    pointer-events:none;
+  }
+  .brand{
+    text-align:center;
+    margin-bottom:56px;
+    z-index:2;
+  }
+  .brand .eyebrow{
+    letter-spacing:.35em;
+    font-size:12px;
+    color:var(--amber-bright);
+    text-transform:none;
+    margin-bottom:14px;
+    font-weight:600;
+  }
+  .brand h1{
+    font-size:clamp(34px,6vw,58px);
+    font-weight:900;
+    margin:0;
+    letter-spacing:-.01em;
+    background:linear-gradient(180deg, var(--paper) 0%, var(--amber-bright) 120%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+    text-shadow:0 2px 24px rgba(217,164,65,.25);
+  }
+  .brand p{
+    color:var(--text-dim);
+    font-size:15px;
+    margin-top:14px;
+    max-width:420px;
+    line-height:1.9;
+  }
+  .stat-strip{
+    font-size:13px;
+    color:var(--amber-bright);
+    margin-top:10px;
+    letter-spacing:.02em;
+    min-height:18px;
+  }
+  .btn-start{
+    position:relative;
+    width:150px;height:150px;
+    border-radius:50%;
+    border:2px solid var(--amber);
+    background:radial-gradient(circle at 35% 30%, #2b2113 0%, #171008 70%);
+    color:var(--amber-bright);
+    font-family:inherit;
+    font-size:22px;
+    font-weight:800;
+    letter-spacing:.05em;
+    cursor:pointer;
+    box-shadow:0 0 0 6px rgba(217,164,65,.06), 0 20px 45px rgba(0,0,0,.55), inset 0 0 30px rgba(217,164,65,.08);
+    transition:transform .25s ease, box-shadow .25s ease, background .25s ease;
+    z-index:2;
+  }
+  .btn-start:hover{
+    transform:translateY(-3px) scale(1.03);
+    box-shadow:0 0 0 10px rgba(217,164,65,.1), 0 25px 55px rgba(0,0,0,.6), inset 0 0 40px rgba(217,164,65,.16);
+  }
+  .btn-start:active{transform:translateY(0) scale(.98);}
+  .btn-start::after{
+    content:"";
+    position:absolute;inset:10px;
+    border-radius:50%;
+    border:1px dashed rgba(217,164,65,.35);
+  }
+  .signature{
+    position:fixed;
+    bottom:22px;left:0;right:0;
+    text-align:center;
+    z-index:3;
+  }
+  .signature .stamp{
+    display:inline-block;
+    font-size:12px;
+    letter-spacing:.15em;
+    color:var(--text-dim);
+    border:1px solid rgba(169,160,140,.3);
+    padding:7px 18px;
+    border-radius:3px;
+    transform:rotate(-1.2deg);
+    background:rgba(255,255,255,.02);
+  }
+  .signature .stamp b{color:var(--amber-bright);font-weight:700;letter-spacing:.05em;}
+
+  /* ---------- DIFFICULTY SCREEN ---------- */
+  .diff-wrap{
+    display:flex;flex-direction:column;
+    gap:20px;
+    width:100%;max-width:480px;
+    z-index:2;
+  }
+  .diff-head{text-align:center;margin-bottom:8px;}
+  .diff-head h2{font-size:24px;margin:0 0 6px;font-weight:800;color:var(--paper);}
+  .diff-head p{color:var(--text-dim);font-size:13px;margin:0;}
+  .folder{
+    position:relative;
+    display:flex;align-items:center;justify-content:space-between;
+    background:linear-gradient(90deg, var(--panel-2), var(--panel));
+    border-radius:10px;
+    padding:22px 26px;
+    cursor:pointer;
+    border-inline-start:6px solid var(--tab-color, var(--amber));
+    box-shadow:var(--shadow);
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .folder:hover{transform:translateX(-4px);box-shadow:0 14px 34px rgba(0,0,0,.5);}
+  .folder .f-title{font-size:20px;font-weight:800;color:var(--paper);}
+  .folder .f-sub{font-size:12px;color:var(--text-dim);margin-top:4px;}
+  .folder .f-tag{
+    font-size:11px;font-weight:700;letter-spacing:.08em;
+    padding:5px 12px;border-radius:20px;
+    background:rgba(217,164,65,.12);
+    color:var(--tab-color, var(--amber-bright));
+    border:1px solid rgba(217,164,65,.3);
+  }
+  .folder.hard{--tab-color:var(--maroon-bright);}
+  .folder.hard .f-tag{background:rgba(154,70,70,.15);border-color:rgba(193,92,92,.35);}
+  .folder.medium{--tab-color:var(--amber-bright);}
+  .folder.easy{--tab-color:var(--teal-bright);}
+  .folder.easy .f-tag{background:rgba(63,143,134,.15);border-color:rgba(87,179,168,.35);}
+  .back-link{
+    margin-top:26px;background:none;border:none;color:var(--text-dim);
+    font-family:inherit;font-size:13px;cursor:pointer;text-decoration:underline;
+  }
+
+  /* ---------- CASE SCREEN ---------- */
+  .case-screen{align-items:stretch;justify-content:flex-start;padding-top:22px;}
+  .topbar{
+    width:100%;max-width:1000px;margin:0 auto 18px;
+    display:flex;align-items:center;justify-content:space-between;
+    flex-wrap:wrap;gap:12px;
+  }
+  .case-id{
+    font-size:12px;color:var(--text-dim);letter-spacing:.06em;
+  }
+  .case-id b{color:var(--amber-bright);}
+  .coin-counter{
+    display:flex;align-items:center;gap:8px;
+    background:var(--panel);
+    padding:8px 14px;border-radius:20px;
+    border:1px solid rgba(217,164,65,.25);
+  }
+  .coin{
+    width:20px;height:20px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, var(--amber-bright), #8a6420);
+    box-shadow:0 0 8px rgba(217,164,65,.5);
+    display:inline-block;
+    transition:opacity .3s ease, transform .3s ease;
+  }
+  .coin.spent{opacity:.15;transform:scale(.7);box-shadow:none;}
+  .coin-label{font-size:13px;color:var(--amber-bright);font-weight:700;}
+
+  .layout{
+    width:100%;max-width:1000px;margin:0 auto;
+    display:grid;
+    grid-template-columns:250px 1fr;
+    gap:22px;
+  }
+  @media (max-width:800px){
+    .layout{grid-template-columns:1fr;}
+    .board{order:2;}
+    .maincol{order:1;}
+  }
+
+  .board{
+    background:
+      linear-gradient(180deg, #5a4326, #3f2f1c);
+    border-radius:12px;
+    padding:18px 16px;
+    box-shadow:var(--shadow), inset 0 0 40px rgba(0,0,0,.35);
+    align-self:start;
+    position:relative;
+    border:6px solid #2c2113;
+  }
+  .board h3{
+    margin:0 0 14px;font-size:14px;color:#f0e2c0;
+    letter-spacing:.05em;text-align:center;
+    border-bottom:1px dashed rgba(240,226,192,.25);
+    padding-bottom:10px;
+  }
+  .clue-line{
+    position:absolute;top:52px;bottom:70px;right:29px;
+    width:2px;
+    background:linear-gradient(180deg, #b23c3c, #7a2828);
+    opacity:.7;
+  }
+  .clue-note{
+    position:relative;
+    background:var(--paper);
+    color:var(--ink);
+    font-size:12.5px;
+    line-height:1.7;
+    padding:12px 12px 12px 12px;
+    border-radius:2px;
+    margin:0 0 16px 8px;
+    box-shadow:0 6px 14px rgba(0,0,0,.35);
+    transform:rotate(var(--tilt,0deg));
+    animation:pin-drop .35s ease;
+  }
+  .clue-note::before{
+    content:"";
+    position:absolute;top:-7px;right:14px;
+    width:12px;height:12px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #e2685f, #8f2f28);
+    box-shadow:0 2px 4px rgba(0,0,0,.4);
+  }
+  @keyframes pin-drop{
+    from{opacity:0;transform:translateY(-14px) rotate(var(--tilt,0deg));}
+    to{opacity:1;transform:translateY(0) rotate(var(--tilt,0deg));}
+  }
+  .clue-empty{
+    font-size:12px;color:rgba(240,226,192,.55);
+    text-align:center;padding:14px 6px;
+  }
+  .btn-clue{
+    width:100%;margin-top:4px;
+    background:var(--amber);
+    border:none;color:#241a06;
+    font-family:inherit;font-weight:800;font-size:12.5px;
+    padding:11px 8px;border-radius:8px;cursor:pointer;
+    transition:background .2s ease, transform .15s ease;
+  }
+  .btn-clue:hover:not(:disabled){background:var(--amber-bright);transform:translateY(-1px);}
+  .btn-clue:disabled{background:#4a4230;color:#8b836e;cursor:not-allowed;}
+
+  .maincol{display:flex;flex-direction:column;gap:20px;}
+  .case-card{
+    background:linear-gradient(180deg, var(--paper), var(--paper-2));
+    color:var(--ink);
+    border-radius:12px;
+    padding:26px 26px;
+    box-shadow:var(--shadow);
+    position:relative;
+  }
+  .case-card h2{margin:0 0 12px;font-size:21px;font-weight:800;}
+  .case-card p{margin:0;line-height:2;font-size:14.5px;color:var(--ink-soft);}
+  .diff-badge{
+    position:absolute;top:20px;left:20px;
+    font-size:10.5px;font-weight:800;letter-spacing:.08em;
+    padding:4px 10px;border-radius:20px;
+    border:1px solid var(--ink-soft);
+    color:var(--ink-soft);
+  }
+
+  .section-title{
+    font-size:13px;color:var(--text-dim);letter-spacing:.08em;
+    margin:2px 4px 0;font-weight:700;
+  }
+  .suspects-grid, .evidence-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;
+  }
+  .suspect-card{
+    background:var(--panel);
+    border:2px solid transparent;
+    border-radius:10px;padding:16px;
+    cursor:pointer;transition:all .2s ease;
+    box-shadow:var(--shadow);
+  }
+  .suspect-card:hover{transform:translateY(-2px);border-color:rgba(217,164,65,.3);}
+  .suspect-card.selected{
+    border-color:var(--amber-bright);
+    background:linear-gradient(180deg, var(--panel-2), var(--panel));
+    box-shadow:0 0 0 3px rgba(217,164,65,.15), var(--shadow);
+  }
+  .suspect-card .s-name{font-weight:800;font-size:15px;color:var(--paper);margin-bottom:6px;}
+  .suspect-card .s-desc{font-size:12.5px;color:var(--text-dim);line-height:1.8;}
+
+  .evidence-card{
+    background:var(--panel);border-radius:10px;padding:16px;
+    box-shadow:var(--shadow);
+    display:flex;flex-direction:column;gap:10px;min-height:96px;
+  }
+  .evidence-card .e-title{font-size:13.5px;font-weight:700;color:var(--paper);display:flex;align-items:center;gap:8px;}
+  .evidence-card .e-text{font-size:13px;color:var(--text-dim);line-height:1.8;}
+  .btn-evidence{
+    align-self:flex-start;
+    background:transparent;border:1px solid var(--amber);
+    color:var(--amber-bright);font-family:inherit;font-size:12px;font-weight:700;
+    padding:8px 14px;border-radius:7px;cursor:pointer;transition:all .2s ease;
+  }
+  .btn-evidence:hover:not(:disabled){background:rgba(217,164,65,.12);}
+  .btn-evidence:disabled{opacity:.35;cursor:not-allowed;}
+
+  .accuse-bar{
+    position:sticky;bottom:14px;
+    display:flex;align-items:center;justify-content:space-between;
+    background:var(--panel-2);
+    border-radius:12px;padding:14px 18px;
+    box-shadow:0 14px 34px rgba(0,0,0,.5);
+    border:1px solid rgba(217,164,65,.2);
+    gap:12px;flex-wrap:wrap;
+  }
+  .accuse-bar span{font-size:13px;color:var(--text-dim);}
+  .accuse-bar span b{color:var(--paper);}
+  .btn-primary{
+    background:linear-gradient(180deg, var(--maroon-bright), var(--maroon));
+    color:#fff;border:none;font-family:inherit;font-weight:800;font-size:14.5px;
+    padding:12px 28px;border-radius:9px;cursor:pointer;
+    box-shadow:0 8px 20px rgba(154,70,70,.35);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-primary:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 12px 26px rgba(154,70,70,.45);}
+  .btn-primary:disabled{background:#3a3226;color:#7c7462;box-shadow:none;cursor:not-allowed;}
+  .link-quiet{background:none;border:none;color:var(--text-dim);font-family:inherit;font-size:12.5px;cursor:pointer;text-decoration:underline;}
+
+  /* ---------- RESULT OVERLAY ---------- */
+  .overlay{
+    position:fixed;inset:0;z-index:50;
+    background:rgba(6,9,15,.82);
+    backdrop-filter:blur(3px);
+    display:flex;align-items:center;justify-content:center;
+    padding:20px;
+    animation:fade-in .25s ease;
+  }
+  @keyframes fade-in{from{opacity:0;}to{opacity:1;}}
+  .result-card{
+    max-width:460px;width:100%;
+    background:linear-gradient(180deg, var(--paper), var(--paper-2));
+    color:var(--ink);
+    border-radius:16px;padding:38px 30px 30px;
+    text-align:center;
+    box-shadow:0 30px 70px rgba(0,0,0,.6);
+    animation:pop-in .3s ease;
+  }
+  @keyframes pop-in{from{transform:scale(.92);opacity:0;}to{transform:scale(1);opacity:1;}}
+  .result-icon{font-size:42px;margin-bottom:6px;}
+  .result-card h2{margin:0 0 10px;font-size:22px;font-weight:900;}
+  .result-card.fail h2{color:var(--maroon);}
+  .result-card.win h2{color:#7a6420;}
+  .result-card p{font-size:14px;line-height:1.9;color:var(--ink-soft);margin:0 0 8px;}
+  .result-solution{
+    background:rgba(0,0,0,.05);
+    border-radius:9px;padding:12px 14px;margin:14px 0 20px;
+    font-size:13.5px;line-height:1.8;
+  }
+  .result-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:8px;}
+  .btn-secondary{
+    background:var(--ink);color:var(--paper);border:none;font-family:inherit;
+    font-weight:700;font-size:13.5px;padding:11px 22px;border-radius:8px;cursor:pointer;
+    transition:transform .15s ease;
+  }
+  .btn-secondary:hover{transform:translateY(-2px);}
+  .btn-outline{
+    background:transparent;border:1.5px solid var(--ink-soft);color:var(--ink);
+    font-family:inherit;font-weight:700;font-size:13.5px;padding:10px 22px;border-radius:8px;cursor:pointer;
+    transition:transform .15s ease;
+  }
+  .btn-outline:hover{transform:translateY(-2px);}
+  .stars{font-size:22px;letter-spacing:4px;color:var(--amber);margin-bottom:6px;}
+</style>
+</head>
+<body>
+
+<!-- ================= START SCREEN ================= -->
+<section id="screen-start" class="screen">
+  <div class="lamp-glow"></div>
+  <div class="brand">
+    <div class="eyebrow">یک بازی معمایی و کارآگاهی</div>
+    <h1>دفتر پرونده‌های نیمه‌شب</h1>
+    <p>هر بار که شروع می‌کنی، یک پرونده‌ی تازه روی میزت باز می‌شود. سه سکه داری؛ خرجشان کن تا شواهد را ببینی یا سرنخ بگیری، بعد مظنون را به دام بینداز.</p>
+    <div class="stat-strip" id="stat-strip"></div>
+  </div>
+  <button class="btn-start" id="btn-go-start">شروع</button>
+  <div class="signature"><span class="stamp">طراحی و توسعه — <b>مبین مجیدی</b></span></div>
+</section>
+
+<!-- ================= DIFFICULTY SCREEN ================= -->
+<section id="screen-diff" class="screen hidden">
+  <div class="diff-wrap">
+    <div class="diff-head">
+      <h2>سطح پرونده را انتخاب کن</h2>
+      <p>هر سطح، پیچیدگی و تعداد مظنونان متفاوتی دارد.</p>
+    </div>
+    <div class="folder hard" data-diff="hard">
+      <div><div class="f-title">سخت</div><div class="f-sub">پرونده‌های پیچیده با چند مظنون و انگیزه‌های متقاطع</div></div>
+      <div class="f-tag">دشوار</div>
+    </div>
+    <div class="folder medium" data-diff="medium">
+      <div><div class="f-title">متوسط</div><div class="f-sub">قتل‌های معمایی با مدارک درهم‌تنیده</div></div>
+      <div class="f-tag">متعادل</div>
+    </div>
+    <div class="folder easy" data-diff="easy">
+      <div><div class="f-title">آسان</div><div class="f-sub">پرونده‌های ساده، مناسب شروع کار کارآگاهی</div></div>
+      <div class="f-tag">روان</div>
+    </div>
+    <button class="back-link" id="btn-back-home">بازگشت به صفحه‌ی اصلی</button>
+  </div>
+</section>
+
+<!-- ================= CASE SCREEN ================= -->
+<section id="screen-case" class="screen case-screen hidden">
+  <div class="topbar">
+    <div class="case-id">پرونده‌ی شماره <b id="case-num"></b> — سطح <b id="case-diff-label"></b></div>
+    <div class="coin-counter">
+      <span class="coin-label">سکه‌ها:</span>
+      <span class="coin" id="coin-1"></span>
+      <span class="coin" id="coin-2"></span>
+      <span class="coin" id="coin-3"></span>
+    </div>
+  </div>
+
+  <div class="layout">
+    <div class="board">
+      <h3>تخته‌ی سرنخ‌ها</h3>
+      <div class="clue-line"></div>
+      <div id="clue-list"></div>
+      <button class="btn-clue" id="btn-get-clue">🪙 دریافت سرنخ بعدی (۱ سکه)</button>
+    </div>
+
+    <div class="maincol">
+      <div class="case-card">
+        <span class="diff-badge" id="case-badge"></span>
+        <h2 id="case-title"></h2>
+        <p id="case-scene"></p>
+      </div>
+
+      <div>
+        <div class="section-title">مظنونان — یک نفر را برای اتهام انتخاب کن</div>
+        <div class="suspects-grid" id="suspects-grid" style="margin-top:10px;"></div>
+      </div>
+
+      <div>
+        <div class="section-title">شواهد صحنه‌ی جرم</div>
+        <div class="evidence-grid" id="evidence-grid" style="margin-top:10px;"></div>
+      </div>
+
+      <div class="accuse-bar">
+        <span>مظنون انتخابی: <b id="selected-name">هنوز کسی را انتخاب نکرده‌ای</b></span>
+        <div style="display:flex;gap:10px;align-items:center;">
+          <button class="link-quiet" id="btn-quit-case">بازگشت به انتخاب سطح</button>
+          <button class="btn-primary" id="btn-accuse" disabled>این فرد را متهم کن</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RESULT OVERLAY ================= -->
+<div id="overlay" class="overlay hidden">
+  <div class="result-card" id="result-card">
+    <div class="result-icon" id="result-icon"></div>
+    <h2 id="result-title"></h2>
+    <p id="result-sub"></p>
+    <div class="result-solution" id="result-solution"></div>
+    <div class="result-btns" id="result-btns"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+
+/* ================= DATA ================= */
+const CASES = {
+  easy: [
+    {
+      id:"E-104", title:"سرقت گردنبند الماس",
+      scene:"در یک مهمانی خصوصی در خانه‌ی خانم «رخشا نیری»، گردنبند الماس خانوادگی او از داخل جعبه‌ی جواهرات روی میز اتاق خواب ناپدید شده است. در زمان وقوع سرقت، تنها سه نفر اجازه‌ی رفتن به طبقه‌ی بالا را داشتند.",
+      suspects:[
+        {name:"کاوه", role:"باغبان خانه", desc:"ادعا می‌کند تمام عصر مشغول کار در حیاط بوده است."},
+        {name:"نگار", role:"خدمتکار جدید", desc:"دو هفته است در این خانه استخدام شده."},
+        {name:"فرهاد", role:"همسایه‌ی مهمان", desc:"برای گرفتن کتش که جا مانده بود، به طبقه‌ی بالا رفت."}
+      ],
+      evidence:[
+        {title:"رد گِلی روی فرش راهرو", text:"یک ردپای گلی از حیاط تا نزدیکی راهرو طبقه‌ی بالا کشیده شده است."},
+        {title:"دستگیره‌ی پاک‌شده", text:"روی دستگیره‌ی در اتاق خواب، اثر پاک‌شده‌ی یک دستمال دیده می‌شود؛ گویا کسی عمداً ردی را زدوده."},
+        {title:"رسید داخل جیب کت فرهاد", text:"در جیب کتی که فرهاد در راهرو جا گذاشته، رسید یک جواهرفروشی پیدا شده که همان عصر یک گردنبند مشابه فروخته."}
+      ],
+      clues:[
+        "دزد کسی است که می‌دانست جعبه‌ی جواهرات دقیقاً کجاست، بدون آنکه کل اتاق را بگردد.",
+        "فقط یکی از این سه نفر، بهانه‌ای غیرمعمول برای رفتن به طبقه‌ی بالا داشت.",
+        "به دنبال کسی باش که عجله داشت هرچه زودتر خانه را ترک کند."
+      ],
+      solution:2,
+      explanation:"فرهاد با بهانه‌ی گرفتن کتش بالا رفت و رسید جواهرفروشی در جیبش، ارتباط او با فروش سریع گردنبند را لو داد."
+    },
+    {
+      id:"E-118", title:"دزدی از گاوصندوق کافه",
+      scene:"صبح یک‌شنبه، صاحب کافه‌ی «بلوط» متوجه می‌شود درآمد شب گذشته از گاوصندوق کوچک پشت صندوق ناپدید شده، بدون هیچ نشانه‌ای از شکسته شدن قفل.",
+      suspects:[
+        {name:"سامان", role:"باریستای شیفت شب", desc:"تنها کارمندی بود که تا پایان شب در کافه ماند."},
+        {name:"لیلا", role:"حسابدار کافه", desc:"هفته‌ای یک‌بار برای تسویه‌حساب سر می‌زند و رمز گاوصندوق را می‌داند."},
+        {name:"رضا", role:"تعمیرکار یخچال", desc:"روز قبل برای تعمیر یخچال به کافه آمده بود."}
+      ],
+      evidence:[
+        {title:"سلامت کامل قفل", text:"قفل گاوصندوق هیچ آسیبی ندیده، یعنی بازکننده رمز را از قبل می‌دانسته."},
+        {title:"ورود دیرهنگام و خارج از روال", text:"دوربین مداربسته نشان می‌دهد لیلا برخلاف روال همیشگی، همان شب دیروقت به کافه سر زده، در حالی که قرار تسویه‌حسابش هفته‌ی بعد بود."},
+        {title:"صفحه‌ی کنده‌شده از دفترچه", text:"صفحه‌ای که رمز گاوصندوق روی آن یادداشت شده بود، از دفترچه‌ی شخصی لیلا کنده شده است."}
+      ],
+      clues:[
+        "سالم ماندن قفل یعنی دزد رمز را از پیش می‌دانست، نه اینکه در لحظه حدس زده باشد.",
+        "فقط کسانی که رسماً به گاوصندوق دسترسی دارند رمز را می‌دانند.",
+        "به دنبال کسی باش که آن شب برخلاف روال همیشگی‌اش در محل حاضر بوده."
+      ],
+      solution:1,
+      explanation:"لیلا رمز را می‌دانست، آن شب برخلاف روال معمول سر زد و برای پنهان کردن ردِ سهل‌انگاری‌اش، صفحه‌ی دفترچه را کند."
+    },
+    {
+      id:"E-131", title:"شکسته‌شدن جام قهرمانی",
+      scene:"جام قهرمانی تیم فوتبال محلی که در ویترین باشگاه نگهداری می‌شد، شب قبل از مراسم اهدا شکسته و ناپدید شده است.",
+      suspects:[
+        {name:"امیر", role:"کاپیتان تیم رقیب", desc:"هفته‌ی پیش در فینال باخته و اعتراض علنی کرده بود."},
+        {name:"بابک", role:"نگهبان شب باشگاه", desc:"مسئول حفاظت از ساختمان در طول شب است."},
+        {name:"هستی", role:"دختر مربی تیم", desc:"کلید انبار پشتی باشگاه را در اختیار دارد."}
+      ],
+      evidence:[
+        {title:"باز شدن ویترین از داخل", text:"قفل ویترین از بیرون هیچ آسیبی ندیده و از داخل باز شده است."},
+        {title:"دفتر ورود و خروج", text:"دفترچه‌ی نگهبانی نشان می‌دهد امیر آن شب اصلاً وارد ساختمان باشگاه نشده."},
+        {title:"گیره‌ی موی صورتی", text:"نزدیک ویترین شکسته، یک گیره‌ی موی صورتی رنگ افتاده که هستی معمولاً استفاده می‌کند."}
+      ],
+      clues:[
+        "ویترین از بیرون آسیبی ندیده، پس به دنبال کسی باش که راه ورود از داخل داشته.",
+        "دفتر ورود و خروج می‌تواند بی‌گناهی برخی افراد را روشن کند.",
+        "گاهی یک نشانه‌ی کوچک و شخصی، بزرگ‌ترین سرنخ ماجراست."
+      ],
+      solution:2,
+      explanation:"هستی به عنوان تنها کسی با دسترسی از داخل، و با جا ماندن گیره‌ی مویش نزدیک صحنه، لو رفت."
+    }
+  ],
+  medium: [
+    {
+      id:"M-207", title:"قتل در کتابخانه‌ی شهر",
+      scene:"نگهبان کتابخانه‌ی مرکزی، آقای «داریوش کیانی»، صبح زود در بخش آرشیو قدیمی بی‌جان پیدا شد. علت مرگ ضربه‌ای به سر بوده و ساعت مچی‌اش در ۱۱:۴۰ شب متوقف شده است.",
+      suspects:[
+        {name:"مهتاب", role:"محقق تاریخ", desc:"هفته‌ها برای دسترسی به یک سند نادر با داریوش درگیر بود."},
+        {name:"یوسف", role:"همکار نگهبان", desc:"طبق دفتر حضور، شیفت شب را با داریوش عوض کرده بود."},
+        {name:"سهیل", role:"پسر داریوش", desc:"به‌تازگی درباره‌ی ارثیه با پدرش اختلاف پیدا کرده بود."},
+        {name:"خانم رستمی", role:"رئیس کتابخانه", desc:"از سوءاستفاده‌ی داریوش از اختیاراتش خبر داشت."}
+      ],
+      evidence:[
+        {title:"تصویر دوربین ورودی", text:"در ساعت ۱۱:۳۰ شب، فردی با هیبت شبیه به مهتاب وارد ساختمان شده، هرچند پوشش او با روز قبل تفاوت داشت."},
+        {title:"تناقض دوربین پارکینگ", text:"با آنکه امضای یوسف برای شیفت آن شب در دفتر ثبت شده، دوربین پارکینگ نشان می‌دهد خودروی او تا ساعت ۲ بامداد اصلاً در محل نبوده."},
+        {title:"سند خون‌آلود روی میز", text:"روی میز آرشیو، همان سندی که موضوع تحقیق مهتاب بود باز مانده و گوشه‌اش لکه‌ی خون دارد."}
+      ],
+      clues:[
+        "ساعت متوقف‌شده، زمان دقیق درگیری را نشان می‌دهد، نه لزوماً زمان ورود قاتل به ساختمان.",
+        "کسی که در دفتر حضور امضا زده، همیشه همان کسی نیست که واقعاً سر کار حاضر بوده.",
+        "سندی که روی میز باز مانده می‌تواند نشان دهد آخرین بحث قربانی با چه کسی بوده است."
+      ],
+      solution:0,
+      explanation:"دوربین ورودی حضور مهتاب را در لحظه‌ی جرم تأیید کرد و سند خون‌آلودِ مرتبط با تحقیقاتش، او را به صحنه پیوند داد؛ در حالی که یوسف علی‌رغم امضا، آن شب اصلاً در محل نبود."
+    },
+    {
+      id:"M-219", title:"مرگ مشکوک در مهمانی تولد",
+      scene:"در جشن تولد خانم «پرند اسدی»، مهمانی به نام «کیوان صالحی» پس از نوشیدن یک لیوان شربت آلبالو بی‌هوش شد و در بیمارستان جان باخت. آزمایش، ماده‌ی مسموم‌کننده را در همان لیوان تأیید کرد.",
+      suspects:[
+        {name:"پرند", role:"میزبان جشن", desc:"شریک تجاری سابق کیوان بود و اخیراً دعوای مالی داشتند."},
+        {name:"نیما", role:"برادر کیوان", desc:"وارث اصلی اموال کیوان محسوب می‌شود."},
+        {name:"شیدا", role:"همسر سابق کیوان", desc:"به‌تازگی با کیوان آشتی کرده بودند."},
+        {name:"گارسون جشن", role:"استخدام تازه", desc:"مسئول سِرو نوشیدنی‌ها بود."}
+      ],
+      evidence:[
+        {title:"چند دقیقه بدون نظارت", text:"بطری شربت آلبالو، درست پیش از سِرو، چند دقیقه‌ای روی میز کنار آشپزخانه بدون نظارت بوده."},
+        {title:"حضور دائمی پرند در عکس‌ها", text:"در تمام عکس‌های دسته‌جمعی گرفته‌شده در همان بازه، پرند در سالن اصلی حضور دارد."},
+        {title:"پیامک مشکوک نیما", text:"نیما دو روز پیش به دوستش نوشته بود: «به‌زودی همه‌چیز درست می‌شه، دیگه لازم نیست منتظر بمونم.»"}
+      ],
+      clues:[
+        "کسی که در تمام تصاویر جشن حضور دارد، فرصت کافی برای دستکاری شربت نداشته.",
+        "انگیزه‌ی مالی همیشه از انگیزه‌ی احساسی قوی‌تر نیست.",
+        "به دنبال کسی باش که پیش از وقوع جرم، از پایان یک انتظار طولانی خبر داده بود."
+      ],
+      solution:1,
+      explanation:"نیما به‌عنوان وارث اصلی، پیامی فرستاد که نشان از پایان یک انتظار می‌داد؛ درحالی‌که پرند در تمام لحظات مشکوک، در جمع دیده شده بود."
+    },
+    {
+      id:"M-233", title:"سرقت تابلوی نقاشی گالری",
+      scene:"تابلوی معروف «شامگاه سرخ»، شب افتتاحیه‌ی نمایشگاه از قاب خود ناپدید شد، در حالی که سیستم امنیتی گالری در طول شب هیچ هشداری ثبت نکرده بود.",
+      suspects:[
+        {name:"آرمان", role:"مدیر گالری", desc:"به‌تازگی وام سنگینی برای گالری گرفته بود."},
+        {name:"دلارام", role:"منتقد هنری", desc:"پیش‌تر مقاله‌ای علیه اصالت تابلو نوشته بود."},
+        {name:"پویا", role:"تکنسین امنیتی", desc:"همان هفته دوربین‌های گالری را سرویس کرده بود."},
+        {name:"خریدار ناشناس", role:"تماس‌گیرنده‌ی شب قبل", desc:"برای بازدید خصوصی هماهنگ کرده بود."}
+      ],
+      evidence:[
+        {title:"سفارش زودهنگام و غیرمعمول سرویس", text:"بررسی درخواست‌ها نشان می‌دهد آرمان شخصاً و بدون دلیل مشخص، سرویس زودهنگام دوربین‌ها را همان هفته سفارش داده بود."},
+        {title:"واریز مشکوک بانکی", text:"سه روز پس از سرقت، مبلغی برابر با تخمین ارزش بیمه‌ی تابلو به حساب آرمان واریز شده است."},
+        {title:"بلیت پرواز دلارام", text:"دلارام طبق بلیت پروازش، اصلاً شب حادثه در شهر نبوده."}
+      ],
+      clues:[
+        "خاموش شدن یک دوربین بدون ثبت در گزارش رسمی، نشان‌دهنده‌ی دسترسی از درون سیستم است.",
+        "پول به‌تنهایی مدرک نیست، اما وقتی کنار فرصت بنشیند، انگیزه را به یقین نزدیک می‌کند.",
+        "کسی که سرویس دوربین‌ها را سفارش داده، دقیقاً می‌دانسته کدام دوربین و چه زمانی خاموش می‌شود."
+      ],
+      solution:0,
+      explanation:"آرمان با سفارش دادن هدفمند سرویس دوربین‌ها فرصت را فراهم کرد و واریز بانکی بعد از سرقت، انگیزه‌ی مالی او را تأیید کرد."
+    }
+  ],
+  hard: [
+    {
+      id:"H-311", title:"قتل نویسنده در عمارت مه‌آلود",
+      scene:"نویسنده‌ی مشهور «کامبیز فرهمند» در اتاق کارش، در عمارت جنگلی‌اش، در حالی‌که درها و پنجره‌ها از داخل قفل بود، مرده پیدا شد. دفترچه‌ی آخرین رمانش که قرار بود رازی خانوادگی را فاش کند، از روی میز ناپدید شده است.",
+      suspects:[
+        {name:"وریا", role:"دستیار ادبی", desc:"نویسندگی واقعی چند فصل پایانی رمان بر عهده‌ی او بود، بی‌آنکه نامش برده شود."},
+        {name:"شیرین", role:"خواهر ناتنی کامبیز", desc:"در رمان به‌عنوان شخصیتی منفی توصیف شده بود."},
+        {name:"بهروز", role:"ناشر کتاب", desc:"با مرگ نویسنده، پیش‌فروش میلیونی رمان را در خطر می‌دید."},
+        {name:"رعنا", role:"پرستار سالمند کامبیز", desc:"تنها کسی است که کلید دوم اتاق کار را در اختیار داشت."}
+      ],
+      evidence:[
+        {title:"قفل قدیمی، دو کلید", text:"قفل اتاق مکانیکی و قدیمی است و تنها دو کلید برای آن ساخته شده: یکی نزد خود کامبیز، دیگری نزد رعنا."},
+        {title:"دست‌خط فصل پایانی", text:"در پیش‌نویس‌های نگهداری‌شده توسط وریا، فصل پایانی رمان دقیقاً با دست‌خط خود او نوشته شده، نه کامبیز."},
+        {title:"غیبت اثبات‌شده‌ی بهروز", text:"بهروز شب حادثه در شهری دیگر، در جلسه‌ای رسمی با شاهدان متعدد حضور داشته."},
+        {title:"دفترچه‌ی گمشده در کشوی رعنا", text:"دفترچه‌ی ناپدیدشده، زیر وسایل دارویی کامبیز، در کشوی میز رعنا پیدا می‌شود."}
+      ],
+      clues:[
+        "اتاقِ قفل از داخل، دایره‌ی مظنونان را به کسانی محدود می‌کند که کلید داشته یا از قبل داخل بوده‌اند.",
+        "کسی که نامش در کتاب نیامده، می‌تواند بیشترین انگیزه را برای پنهان‌کاری درباره‌ی نویسندگی واقعی داشته باشد.",
+        "غیبتِ اثبات‌شده، مطمئن‌ترین نوع بی‌گناهی است.",
+        "گاهی نزدیک‌ترین فرد به مراقبت از قربانی، پنهان‌ترین دسترسی را دارد."
+      ],
+      solution:3,
+      explanation:"رعنا تنها دارنده‌ی کلید دوم اتاقِ قفل‌شده بود و دفترچه‌ی گمشده در کشوی خودش پیدا شد؛ انگیزه‌ی وریا واقعی بود، اما او راهی برای ورود به اتاق قفل‌شده نداشت."
+    },
+    {
+      id:"H-324", title:"پرونده‌ی قتل در قطار شبانه",
+      scene:"در قطار سریع‌السیر تهران به شمال، مسافری به نام «فرامرز دلدار»، مشاور مالی سرشناس، در کوپه‌ی خصوصی خود خفه‌شده پیدا شد. قطار در طول شب توقفی نداشته و تنها پنج مسافر در آن واگن اقامت داشتند.",
+      suspects:[
+        {name:"نسرین", role:"سرمایه‌گذار", desc:"فرامرز پول او را در یک طرح ناموفق از دست داده بود."},
+        {name:"کاظم", role:"مستخدم واگن", desc:"سابقه‌ی کیفری پنهانی داشت."},
+        {name:"الناز", role:"دختر فرامرز", desc:"به‌تازگی فهمیده بود پدرش وصیت‌نامه را تغییر داده."},
+        {name:"رامین", role:"شریک تجاری سابق", desc:"ادعا می‌کرد فرامرز او را فریب داده."},
+        {name:"پزشک بازنشسته", role:"هم‌کوپه‌ی فرامرز", desc:"سال‌ها پیش در یک سرمایه‌گذاری مشترک با فرامرز ضرر مالی سنگینی متحمل شده بود."}
+      ],
+      evidence:[
+        {title:"در قفل‌شده‌ی کوپه", text:"طبق گزارش کاندکتور، درِ کوپه از داخل قفل بوده و فقط با کلید مستخدم واگن باز شد."},
+        {title:"آخرین پیام فرامرز", text:"آخرین پیام گوشی فرامرز، درست پیش از مرگش، به الناز بود: «فردا صبح همه‌چیز رو برات توضیح می‌دم، نگران نباش.»"},
+        {title:"غیبت اثبات‌شده‌ی کاظم", text:"برگه‌ی حضور و شاهدان تأیید می‌کنند کاظم آن شب در واگن دیگری مشغول رسیدگی به مسافری بیمار بوده."},
+        {title:"دستکش‌های جراحی نو", text:"در جیب پزشک بازنشسته، جفت دستکش جراحی نویی پیدا می‌شود که می‌گوید همیشه برای مواقع اورژانسی همراه دارد."}
+      ],
+      clues:[
+        "دسترسی به کلید کوپه شرط لازم است، اما به‌تنهایی کافی نیست؛ فرصت واقعی هم باید وجود داشته باشد.",
+        "پیامی که آرامش می‌دهد، گاهی نشانه‌ی نگرانی قربانی از فاش‌شدن رازی است، نه لزوماً بی‌خطر بودن فرستنده.",
+        "شاهد داشتن برای زمان جرم، معمولاً بی‌گناهی محکم‌تری نسبت به یک انکار ساده ایجاد می‌کند.",
+        "وسیله‌ای که برای یک حرفه توجیه دارد، همیشه بی‌گناه نیست؛ باید کنار فرصت واقعی سنجیده شود."
+      ],
+      solution:4,
+      explanation:"پزشک بازنشسته هم‌کوپه‌ی قربانی و دارای دسترسی مستقیم بود؛ دستکش‌های جراحی‌اش امکان خفه‌کردن بدون برجای‌گذاشتن اثر انگشت را فراهم می‌کرد، و انگیزه‌ی مالی قدیمی‌اش را کامل می‌کرد. کاظم شاهد داشت و الناز اعتراف کرد پدرش را زنده ترک کرده."
+    },
+    {
+      id:"H-338", title:"راز مرگ رئیس شرکت",
+      scene:"رئیس شرکت فناوری، «مهراد کسروی»، صبح دوشنبه در دفتر خصوصی طبقه‌ی بیستم شرکتش مرده پیدا شد. علت مرگ سقوط از پنجره اعلام شد، اما نبود یادداشت خودکشی، کارآگاهان را به قتل مشکوک کرد.",
+      suspects:[
+        {name:"پریسا", role:"مدیر مالی شرکت", desc:"هفته‌ی پیش گزارش تخلف مالی مهراد را کشف کرده بود."},
+        {name:"امید", role:"برادر مهراد", desc:"سهامدار اصلی شرکت و مخالف رأی اخیر هیئت‌مدیره بود."},
+        {name:"دستیار شخصی مهراد", role:"همراه نزدیک او", desc:"رابطه‌ای پنهانی با مهراد داشت."},
+        {name:"رقیب تجاری", role:"صاحب شرکت رقیب", desc:"هفته‌ی پیش تهدیدهای علنی کرده بود."}
+      ],
+      evidence:[
+        {title:"سیستم کارت ورود", text:"طبق ثبت کارت ورود، فقط پریسا و دستیار شخصی، بعد از ساعت اداری وارد طبقه‌ی بیستم شده‌اند."},
+        {title:"مصاحبه‌ی زنده‌ی رقیب", text:"رقیب تجاری در همان ساعت، در یک مصاحبه‌ی زنده‌ی تلویزیونی حضور داشته که میلیون‌ها نفر تماشا کرده‌اند."},
+        {title:"نامه‌ی امضانشده", text:"روی میز مهراد، پیش‌نویس نامه‌ی اخراج پریسا از شرکت پیدا شد که هنوز امضا نشده بود."},
+        {title:"تماس ضبط‌شده", text:"دستیار شخصی، همان شب در تماسی با یک دوست گفته بود: «دیگه نمی‌ذارم به کس دیگه‌ای وصلت بده، به هیچ‌کس.»"}
+      ],
+      clues:[
+        "کارت ورود می‌گوید چه کسی وارد شده، نه اینکه چه کسی صحنه را ترک کرده است.",
+        "نامه‌ای که هنوز امضا نشده، انگیزه‌ای است که هنوز واقعاً به قربانی نرسیده.",
+        "حسادت، گاهی به همان اندازه‌ی پول، انگیزه‌ای قدرتمند است.",
+        "به جمله‌ای که در خشم گفته شده توجه کن؛ ممکن است بیش از یک تهدید ساده باشد."
+      ],
+      solution:2,
+      explanation:"دستیار شخصی هم دسترسی به طبقه را داشت و هم در تماسی ضبط‌شده، حسادتی آشکار نشان داد؛ نامه‌ی اخراج پریسا هنوز اجرا نشده بود و رقیب تجاری برای زمان جرم شاهد داشت."
+    }
+  ]
+};
+
+const DIFF_LABEL = {easy:"آسان", medium:"متوسط", hard:"سخت"};
+
+/* ================= STATE ================= */
+let state = {
+  screen:"start",
+  difficulty:null,
+  currentCase:null,
+  coins:3,
+  revealedEvidence:[],
+  revealedClueCount:0,
+  selectedSuspect:null,
+  solvedCount:0,
+  triesThisCase:0
+};
+
+const encourage = [
+  "ذهن تیزبینی داری، ادامه بده!",
+  "کارآگاه واقعی همیشه یک سرنخ دیگر می‌خواهد.",
+  "هر پرونده، فرصتی برای یک کشف تازه است.",
+  "حواست به جزئیات کوچک باشد؛ همان‌ها راز را لو می‌دهند."
+];
+
+function $(id){return document.getElementById(id);}
+function show(id){$(id).classList.remove("hidden");}
+function hide(id){$(id).classList.add("hidden");}
+
+function updateStatStrip(){
+  $("stat-strip").textContent = state.solvedCount>0
+    ? `پرونده‌های حل‌شده تا الان: ${toFa(state.solvedCount)} — ${pick(encourage)}`
+    : "";
+}
+function toFa(n){
+  const fa = ["۰","۱","۲","۳","۴","۵","۶","۷","۸","۹"];
+  return String(n).split("").map(d=>fa[+d]??d).join("");
+}
+function pick(arr){return arr[Math.floor(Math.random()*arr.length)];}
+
+/* ================= NAVIGATION ================= */
+$("btn-go-start").addEventListener("click", ()=>{
+  hide("screen-start"); show("screen-diff");
+});
+$("btn-back-home").addEventListener("click", ()=>{
+  hide("screen-diff"); show("screen-start"); updateStatStrip();
+});
+document.querySelectorAll(".folder").forEach(f=>{
+  f.addEventListener("click", ()=>{
+    startCase(f.dataset.diff);
+  });
+});
+$("btn-quit-case").addEventListener("click", ()=>{
+  hide("screen-case"); show("screen-diff");
+});
+
+function startCase(diff, forceCase){
+  state.difficulty = diff;
+  state.currentCase = forceCase || pick(CASES[diff]);
+  state.coins = 3;
+  state.revealedEvidence = [];
+  state.revealedClueCount = 0;
+  state.selectedSuspect = null;
+  state.triesThisCase = 0;
+  renderCase();
+  hide("screen-diff"); hide("screen-start"); hide("overlay");
+  show("screen-case");
+}
+
+/* ================= RENDER CASE ================= */
+function renderCase(){
+  const c = state.currentCase;
+  $("case-num").textContent = c.id;
+  $("case-diff-label").textContent = DIFF_LABEL[state.difficulty];
+  $("case-badge").textContent = DIFF_LABEL[state.difficulty];
+  $("case-title").textContent = c.title;
+  $("case-scene").textContent = c.scene;
+
+  // coins
+  for(let i=1;i<=3;i++){
+    $("coin-"+i).classList.toggle("spent", i > state.coins);
+  }
+
+  // suspects
+  const sg = $("suspects-grid");
+  sg.innerHTML = "";
+  c.suspects.forEach((s, idx)=>{
+    const card = document.createElement("div");
+    card.className = "suspect-card" + (state.selectedSuspect===idx ? " selected":"");
+    card.innerHTML = `<div class="s-name">${s.name} — ${s.role}</div><div class="s-desc">${s.desc}</div>`;
+    card.addEventListener("click", ()=>{
+      state.selectedSuspect = idx;
+      renderCase();
+    });
+    sg.appendChild(card);
+  });
+  $("selected-name").textContent = state.selectedSuspect!==null
+    ? c.suspects[state.selectedSuspect].name : "هنوز کسی را انتخاب نکرده‌ای";
+  $("btn-accuse").disabled = state.selectedSuspect===null;
+
+  // evidence
+  const eg = $("evidence-grid");
+  eg.innerHTML = "";
+  c.evidence.forEach((e, idx)=>{
+    const revealed = state.revealedEvidence.includes(idx);
+    const card = document.createElement("div");
+    card.className = "evidence-card";
+    if(revealed){
+      card.innerHTML = `<div class="e-title">🔍 ${e.title}</div><div class="e-text">${e.text}</div>`;
+    } else {
+      card.innerHTML = `<div class="e-title">🔒 مدرک پنهان</div><div class="e-text">این مدرک هنوز فاش نشده است.</div>
+        <button class="btn-evidence" ${state.coins<=0?"disabled":""}>فاش کردن با ۱ سکه</button>`;
+      card.querySelector("button").addEventListener("click", ()=>{
+        if(state.coins<=0) return;
+        state.coins--; state.revealedEvidence.push(idx);
+        renderCase();
+      });
+    }
+    eg.appendChild(card);
+  });
+
+  // clues
+  const cl = $("clue-list");
+  cl.innerHTML = "";
+  if(state.revealedClueCount===0){
+    cl.innerHTML = `<div class="clue-empty">هنوز سرنخی روی تخته نیست.</div>`;
+  } else {
+    c.clues.slice(0, state.revealedClueCount).forEach((text, i)=>{
+      const note = document.createElement("div");
+      note.className = "clue-note";
+      note.style.setProperty("--tilt", ((i%2===0? -1:1) * (1+i%3)) + "deg");
+      note.textContent = text;
+      cl.appendChild(note);
+    });
+  }
+  const clueBtn = $("btn-get-clue");
+  const noMoreClues = state.revealedClueCount >= c.clues.length;
+  clueBtn.disabled = state.coins<=0 || noMoreClues;
+  clueBtn.textContent = noMoreClues ? "همه‌ی سرنخ‌ها دریافت شد" : "🪙 دریافت سرنخ بعدی (۱ سکه)";
+}
+
+$("btn-get-clue").addEventListener("click", ()=>{
+  const c = state.currentCase;
+  if(state.coins<=0 || state.revealedClueCount>=c.clues.length) return;
+  state.coins--; state.revealedClueCount++;
+  renderCase();
+});
+
+$("btn-accuse").addEventListener("click", ()=>{
+  if(state.selectedSuspect===null) return;
+  state.triesThisCase++;
+  const c = state.currentCase;
+  const correct = state.selectedSuspect === c.solution;
+  showResult(correct);
+});
+
+/* ================= RESULT ================= */
+function showResult(correct){
+  const c = state.currentCase;
+  const card = $("result-card");
+  card.className = "result-card " + (correct ? "win":"fail");
+  $("result-icon").textContent = correct ? "✅" : "❌";
+  $("result-title").textContent = correct ? "پرونده حل شد!" : "شما درست حدس نزدید";
+
+  if(correct){
+    state.solvedCount++;
+    const starsCount = state.coins>=2 ? 3 : state.coins===1 ? 2 : 1;
+    $("result-sub").innerHTML = `<div class="stars">${"★".repeat(starsCount)}${"☆".repeat(3-starsCount)}</div>${pick(encourage)}`;
+    $("result-solution").innerHTML = `<b>${c.suspects[c.solution].name}</b> مقصر اصلی بود.<br>${c.explanation}`;
+    $("result-btns").innerHTML = "";
+    const b1 = mkBtn("پرونده‌ی جدید","btn-secondary", ()=>{hide("overlay"); hide("screen-case"); show("screen-diff");});
+    const b2 = mkBtn("بازگشت به منو","btn-outline", ()=>{hide("overlay"); hide("screen-case"); show("screen-start"); updateStatStrip();});
+    $("result-btns").append(b1,b2);
+  } else {
+    $("result-sub").textContent = "مدارک بیشتری جمع کن یا دوباره به سرنخ‌ها نگاه کن.";
+    $("result-solution").innerHTML = state.coins<=0
+      ? `همه‌ی سکه‌هایت تمام شده. سکه‌های تازه در تلاش بعدی به تو داده می‌شود.`
+      : `هنوز ${toFa(state.coins)} سکه داری — می‌توانی با آن‌ها مدرک یا سرنخ دیگری بگیری.`;
+    $("result-btns").innerHTML = "";
+    const b1 = mkBtn("دوباره","btn-secondary", ()=>{
+      hide("overlay");
+      state.selectedSuspect=null;
+      renderCase();
+    });
+    const b2 = mkBtn("پرونده‌ی جدید","btn-outline", ()=>{
+      hide("overlay"); startCase(state.difficulty);
+    });
+    $("result-btns").append(b1,b2);
+  }
+  show("overlay");
+}
+function mkBtn(text, cls, fn){
+  const b = document.createElement("button");
+  b.className = cls; b.textContent = text;
+  b.addEventListener("click", fn);
+  return b;
+}
+
+updateStatStrip();
+})();
+</script>
+</body>
+</html>
